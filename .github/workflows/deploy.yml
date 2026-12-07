@@ -17,8 +17,6 @@ env:
 
 jobs:
   deploy:
-    env:
-      REPO_ACCESS_TOKEN: ${{ secrets.REPO_ACCESS_TOKEN }}
     runs-on: ubuntu-latest
     steps:
       # Делаем checkout текущей ветки
@@ -26,7 +24,7 @@ jobs:
       # Устанавливаем Node.JS для сборки приложения
       - uses: actions/setup-node@v1
         with:
-          node-version: 18
+          node-version: 26
 
       - name: Install yarn
         id: yarn-setup
@@ -35,7 +33,7 @@ jobs:
           echo "::set-output name=cache_dir::$(yarn cache dir)"
 
       - name: Настройка кэширования yarn
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: ${{ steps.yarn-setup.outputs.cache_dir }}
           key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
@@ -43,7 +41,7 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: Install dependencies
-        run: yarn --frozen-lockfile
+        run: yarn add "install-peers-cli@https://github.com/evless/install-peers-cli#fix-yarn-policies" && yarn --frozen-lockfile
 
       # Записываем в переменные окружения имя текущей ветки
       # Чтобы избежать конфиликтов с URL, меняем точки на _, а слеши на минусы
@@ -68,11 +66,11 @@ jobs:
           overwrite: true
           rm: true
       - name: Print Info
-        run: echo "🎉 Deployed at https://${{env.BRANCH_NAME}}---${{env.APP_NAME}}.${{secrets.DEPLOY_DOMAIN}}/${{env.APP_NAME}}"
+        run: echo "🎉 Deployed at https://${{env.BRANCH_NAME}}---${{env.APP_NAME}}.${{secrets.DEPLOY_DOMAIN}}"
 
       - name: Add comment
         if: ${{ github.event_name == 'pull_request'}}
         uses: allthatjazzleo/actions-pull-request-add-comment@master
         with:
-          message: '🎉 **Deployed at** https://${{env.BRANCH_NAME}}---${{env.APP_NAME}}.${{secrets.DEPLOY_DOMAIN}}/${{env.APP_NAME}}'
+          message: '🎉 **Deployed at** https://${{env.BRANCH_NAME}}---${{env.APP_NAME}}.${{secrets.DEPLOY_DOMAIN}}'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

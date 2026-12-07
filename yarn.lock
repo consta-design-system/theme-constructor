@@ -1499,7 +1499,7 @@
   resolved "https://registry.yarnpkg.com/@consta/icons/-/icons-1.0.1.tgz#59f51cc421de0ff14ed4308026685e82240d3473"
   integrity sha512-TgN03C5KOzK8eBOx9Kl4GFw1SL+qSILoadWMboXwOiSHuPU7p4ie5z4ZmS7TzUnLOhybZBL3xVsM9UBOpDMKKQ==
 
-"@consta/stand@^0.0.134":
+"@consta/stand@0.0.134":
   version "0.0.134"
   resolved "https://registry.yarnpkg.com/@consta/stand/-/stand-0.0.134.tgz#19168240147dead858df3371c665be6d91f5ed04"
   integrity sha512-ScxqdXZhd6hmHdn+PlVyJRrpOtHMVtlpBTifS3eJoqZx1ODmNO13iYjvE0Y7f+QAPVu5aegL8FgPPAv7mEzlfA==
